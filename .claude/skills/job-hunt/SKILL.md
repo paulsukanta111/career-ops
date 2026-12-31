@@ -63,6 +63,8 @@ Never tailor or prepare a row below the threshold unless the user names it and g
 
 For each tailored row, follow `modes/apply.md` in full: open the posting in a Playwright browser this project launches (`node apply-scope.mjs launch-options`, visible mode), run its preflight (blacklist, duplicate, cross-channel, liveness, posting identity), its knock-out pre-scan, then draft every answer from the tailored CV, `cv.md`, `config/profile.yml` and the report, gate them through `verify-cv-facts.mjs`, fill the fields and attach the tailored PDF.
 
+**In a Claude browser:** see `.claude/skills/job-hunt/apply-in-browser.md` (uses `apply-fill.mjs --plan`).
+
 **Greenhouse shortcut:** `node .claude/skills/job-hunt/apply-fill.mjs --report <n>` fills the form from `config/profile.yml` and `config/apply-answers.yml`, attaches that report's tailored PDF, lists every required field it could not answer, saves a screenshot, and stops. It never clicks Submit and never answers the AI-policy declaration. With a display it keeps the browser open for the candidate; headless it exits after the screenshot. It refuses reports scored below 4.0.
 
 For Greenhouse, Ashby and Lever URLs, `node prepare-application.mjs --url '<apply_url>' --pdf output/<cv>.pdf` prints the identity-field prefill to speed this up (quote the URL as `modes/oferta.md` → **Command arguments** says).
